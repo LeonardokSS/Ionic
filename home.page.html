@@ -1,0 +1,106 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      AC2
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-alert trigger="dispara-alert1" header="Valor Final" message="O valor final foi:
+{{valorFinal}}, O motorista recebe: {{motorista}} , O aplicativo recebe:{{aplicativo}}"
+
+[buttons]="alertButtons">
+</ion-alert>
+  <ion-list>
+    <ion-radio-group [(ngModel)]="modalidade">
+
+      <ion-list-header>
+        <ion-label>Escolha a modalidade do carro</ion-label>
+      </ion-list-header>
+      <ion-label> Digite a quantidade de quilômetros totais</ion-label>
+      <ion-input [(ngModel)]="quilometros" type="number" placeholder="Apenas números" >Digite os quilômetros</ion-input>
+      <ion-item>
+        <ion-label>
+          <h2>Normal</h2>
+          <p>Preco inicial: 5,00$</p>
+          <p>Km rodado: 2,50$</p>
+        </ion-label>
+        <ion-radio slot="end" value="normal"></ion-radio>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+          <h2>Superior</h2>
+          <p>Preco inicial: 7,50$</p>
+          <p>Km rodado: 3,50$</p>
+        </ion-label>
+        <ion-radio slot="end" value="superior"></ion-radio>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+          <h2>Vip</h2>
+          <p>Preco inicial: 10,00$</p>
+          <p>Km rodado: 5,50$</p>
+        </ion-label>
+        <ion-radio slot="end" value="vip"></ion-radio>
+      </ion-item>
+      <ion-button expand="full" id="dispara-alert1" (click)="calcularPreco()">Clique aqui!</ion-button>
+
+
+    </ion-radio-group>
+  </ion-list>
+
+
+    <ion-alert trigger="dispara-alert2" header="Valor Final" message="Valor do aplicativo:{{aplicativo}}"
+message="Valor a pagar:{{redimentoFinal}}"
+[buttons]="alertButtons">
+
+
+
+
+
+
+</ion-alert>
+  <ion-list>
+    <ion-radio-group [(ngModel)]="tipogasolina">
+
+      <ion-list-header>
+        <ion-label>Calculadora de consumo</ion-label>
+      </ion-list-header>
+      <ion-label> Digite a quantidade de quilômetros totais</ion-label>
+      <ion-input [(ngModel)]="km" type="number" placeholder="Apenas números" >Digite os quilômetros</ion-input>
+      <ion-label> Digite a o preco do combustível</ion-label>
+       <ion-input [(ngModel)]="precoCombustivel" type="number" placeholder="Apenas números" >Digite o preco</ion-input>
+
+
+       <ion-item>
+        <ion-label>
+          <h2>Etanol</h2>
+          <p>Consumo 9km/l</p>
+        </ion-label>
+        <ion-radio slot="end" value="etanol"></ion-radio>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+          <h2>Gasolina</h2>
+          <p>Consumo 12km/l</p>
+        </ion-label>
+        <ion-radio slot="end" value="gasolina"></ion-radio>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+          <h2>Diesel</h2>
+          <p>Consumo 15.9km/l</p>
+        </ion-label>
+        <ion-radio slot="end" value="diesel"></ion-radio>
+      </ion-item>
+      <ion-button expand="full" id="dispara-alert2" (click)="combustivel()">Clique aqui!</ion-button>
+
+
+    </ion-radio-group>
+  </ion-list>
+</ion-content>
