@@ -1,17 +1,61 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="main-layout">
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+    <aside class="sidebar">
+      <h3>Filtros</h3>
+      <ion-list lines="none" style="background: transparent;">
+        <ion-item button (click)="filtrarCategoria('Apartamentos')" class="filter-item">
+          <ion-icon slot="start" name="business-outline"></ion-icon>
+          <ion-label>Apartamentos</ion-label>
+        </ion-item>
+        <ion-item button (click)="filtrarCategoria('Casas')" class="filter-item">
+          <ion-icon slot="start" name="home-outline"></ion-icon>
+          <ion-label>Casas</ion-label>
+        </ion-item>
+      </ion-list>
+    </aside>
+
+    <main class="content-area" style="flex: 1; padding: 20px 40px;">
+      <div style="display: flex; justify-content: center; padding-bottom: 40px;">
+        <div class="search-bar-pill">
+          <div class="search-segment">
+            <strong>Onde</strong>
+            <input placeholder="Buscar destinos" (input)="buscar($event)">
+          </div>
+          <div style="width: 1px; height: 32px; background: #dddddd; margin: 0 16px;"></div>
+          <div class="search-segment">
+            <strong>Quando</strong>
+            <span>Qualquer semana</span>
+          </div>
+          <div class="search-orb">
+            <ion-icon name="search-outline"></ion-icon>
+          </div>
+        </div>
+      </div>
+
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12" size-md="6" size-lg="4" *ngFor="let destino of destinosFiltrados">
+            <div class="property-card">
+              <div class="image-container" style="position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1/1;">
+                <img [src]="destino.imagem" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+
+              <div class="card-meta">
+                <div class="title-row">
+                  <span class="title-md">{{ destino.pais }}</span>
+                  <span class="rating"><ion-icon name="star"></ion-icon> {{ destino.avaliacao }}</span>
+                </div>
+                <p>{{ destino.cidades }}</p>
+                <p>Época: {{ destino.melhorEpoca }}</p>
+                <div class="price-line">
+                  R$ {{ destino.preco | number:'1.0-0' }} <span>noite</span>
+                </div>
+              </div>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </main>
+  </div>
 </ion-content>

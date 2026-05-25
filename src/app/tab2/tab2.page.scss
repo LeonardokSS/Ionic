@@ -1,0 +1,110 @@
+/* TOKENS DE CORES DO GUIA [cite: 2, 19, 30, 31, 33] */
+$rausch: #ff385c;        // Cor primária (Botões e Coração)
+$ink: #222222;           // Cor principal para TODO o texto
+$muted: #717171;         // Cor para textos secundários
+$canvas: #ffffff;        // Fundo da página
+$hairline: #dddddd;      // Bordas e divisórias
+
+/* RESET GLOBAL PARA PRETO (INK)  */
+ion-content {
+  --background: #{$canvas} !important;
+  --color: #{$ink} !important;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.main-layout {
+  display: flex;
+  background: $canvas;
+  color: $ink;
+}
+
+/* SIDEBAR - TEXTOS EM PRETO [cite: 34, 55, 65] */
+.sidebar {
+  width: 280px;
+  background: $canvas;
+  border-right: 1px solid $hairline;
+  padding: 32px 16px;
+
+  h3 {
+    color: $ink !important;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 24px 15px;
+  }
+
+  .filter-item {
+    --background: transparent !important;
+    --color: #{$ink} !important; // Força o texto em preto
+    font-weight: 500;
+
+    ion-label { color: $ink !important; }
+    ion-icon { color: $ink !important; }
+  }
+}
+
+/* SEARCH BAR - TEXTOS EM PRETO [cite: 14, 58] */
+.search-bar-pill {
+  background: white;
+  border: 1px solid #ebebeb;
+  display: flex;
+  align-items: center;
+  border-radius: 1000px;
+  padding: 8px 8px 8px 24px;
+  box-shadow: rgba(0, 0, 0, 0.1) 0 4px 12px;
+  max-width: 600px;
+  width: 100%;
+
+  .search-segment {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    strong { color: $ink !important; font-size: 12px; }
+    input, span { color: $ink !important; font-size: 14px; border: none; outline: none; background: transparent; }
+  }
+}
+
+/* CARDS - TEXTOS EM PRETO [cite: 38, 54, 57] */
+.card-meta {
+  padding-top: 12px;
+
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+
+    .title-md {
+      color: $ink !important;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .rating {
+      color: $ink !important; // Estrela e nota em "Ink" conforme manual [cite: 38]
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+    }
+  }
+
+  p { color: $ink !important; font-size: 14px; margin: 4px 0; } // Cidade e Época
+
+  .price-line {
+    margin-top: 4px;
+    color: $ink !important;
+    font-weight: 700;
+
+    span { font-weight: 400; color: $ink !important; }
+  }
+}
+
+.search-orb {
+  background: $rausch;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white !important; // Ícone de lupa continua branco
+}
