@@ -1,85 +1,181 @@
-/* TOKENS DE CORES DO GUIA [cite: 2, 19, 30, 31, 33] */
-$rausch: #ff385c;        // Cor primária (Botões e Coração)
-$ink: #222222;           // Cor principal para TODO o texto
-$muted: #717171;         // Cor para textos secundários
-$canvas: #ffffff;        // Fundo da página
-$hairline: #dddddd;      // Bordas e divisórias
+$rausch: #ff385c;
+$ink: #222222;
+$muted: #717171;
+$canvas: #ffffff;
+$hairline: #dddddd;
 
-/* RESET GLOBAL PARA PRETO (INK)  */
 ion-content {
-  --background: #{$canvas} !important;
-  --color: #{$ink} !important;
+  --background: #{$canvas};
+  --color: #{$ink};
   font-family: 'Inter', -apple-system, sans-serif;
 }
 
 .main-layout {
   display: flex;
+  flex-direction: column;
+  min-height: 100%;
   background: $canvas;
   color: $ink;
 }
 
-/* SIDEBAR - TEXTOS EM PRETO [cite: 34, 55, 65] */
-.sidebar {
-  width: 280px;
-  background: $canvas;
-  border-right: 1px solid $hairline;
-  padding: 32px 16px;
-
-  h3 {
-    color: $ink !important;
-    font-size: 22px;
-    font-weight: 600;
-    margin: 0 0 24px 15px;
-  }
-
-  .filter-item {
-    --background: transparent !important;
-    --color: #{$ink} !important; // Força o texto em preto
-    font-weight: 500;
-
-    ion-label { color: $ink !important; }
-    ion-icon { color: $ink !important; }
-  }
+// ── FILTER CHIPS ──────────────────────────────
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid $hairline;
+  overflow-x: auto;
 }
 
-/* SEARCH BAR - TEXTOS EM PRETO [cite: 14, 58] */
-.search-bar-pill {
-  background: white;
-  border: 1px solid #ebebeb;
+.filter-chip {
   display: flex;
   align-items: center;
-  border-radius: 1000px;
-  padding: 8px 8px 8px 24px;
-  box-shadow: rgba(0, 0, 0, 0.1) 0 4px 12px;
-  max-width: 600px;
-  width: 100%;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid $hairline;
+  border-radius: 999px;
+  background: $canvas;
+  font-size: 14px;
+  font-weight: 500;
+  color: $ink;
+  cursor: pointer;
+  white-space: nowrap;
 
-  .search-segment {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+  ion-icon {
+    color: $muted;
+    font-size: 16px;
+  }
 
-    strong { color: $ink !important; font-size: 12px; }
-    input, span { color: $ink !important; font-size: 14px; border: none; outline: none; background: transparent; }
+  &:hover {
+    background: #f7f7f7;
   }
 }
 
-/* CARDS - TEXTOS EM PRETO [cite: 38, 54, 57] */
+// ── CONTENT AREA ──────────────────────────────
+.content-area {
+  flex: 1;
+  padding: 16px;
+}
+
+// ── SEARCH PILL ───────────────────────────────
+.search-wrapper {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 24px;
+}
+
+.search-pill {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ebebeb;
+  border-radius: 12px;
+  background: $canvas;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 600px;
+}
+
+.pill-seg {
+  flex: 1;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+
+  & + .pill-seg {
+    border-left: 1px solid $hairline;
+  }
+
+  &:hover {
+    background: #f7f7f7;
+  }
+}
+
+.pill-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: $muted;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pill-input {
+  font-size: 14px;
+  color: $ink;
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+
+  &::placeholder {
+    color: lighten($muted, 15%);
+  }
+}
+
+.pill-value {
+  font-size: 14px;
+  color: $ink;
+}
+
+.search-orb {
+  background: $rausch;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  margin: 6px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 18px;
+    color: white;
+  }
+
+  &:hover {
+    background: darken($rausch, 8%);
+  }
+}
+
+// ── PROPERTY CARDS ────────────────────────────
+.image-container {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
 .card-meta {
   padding-top: 12px;
 
   .title-row {
     display: flex;
     justify-content: space-between;
+    align-items: center;
 
     .title-md {
-      color: $ink !important;
+      color: $ink;
       font-weight: 600;
       font-size: 15px;
     }
 
     .rating {
-      color: $ink !important; // Estrela e nota em "Ink" conforme manual [cite: 38]
+      color: $ink;
       display: flex;
       align-items: center;
       gap: 4px;
@@ -87,24 +183,37 @@ ion-content {
     }
   }
 
-  p { color: $ink !important; font-size: 14px; margin: 4px 0; } // Cidade e Época
+  p {
+    color: $muted;
+    font-size: 14px;
+    margin: 4px 0;
+  }
 
   .price-line {
     margin-top: 4px;
-    color: $ink !important;
+    color: $ink;
     font-weight: 700;
+    font-size: 15px;
 
-    span { font-weight: 400; color: $ink !important; }
+    span {
+      font-weight: 400;
+      color: $muted;
+    }
   }
 }
 
-.search-orb {
-  background: $rausch;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white !important; // Ícone de lupa continua branco
+// ── ION GRID RESET ────────────────────────────
+ion-grid {
+  --ion-grid-padding: 0;
+}
+
+// ── TABLET ────────────────────────────────────
+@media (min-width: 768px) {
+  .content-area {
+    padding: 24px 40px;
+  }
+
+  .filter-chips {
+    padding: 16px 40px;
+  }
 }

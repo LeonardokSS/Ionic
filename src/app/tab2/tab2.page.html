@@ -1,35 +1,31 @@
 <ion-content [fullscreen]="true">
   <div class="main-layout">
 
-    <aside class="sidebar">
-      <h3>Filtros</h3>
-      <ion-list lines="none" style="background: transparent;">
-        <ion-item button (click)="filtrarCategoria('Apartamentos')" class="filter-item">
-          <ion-icon slot="start" name="business-outline"></ion-icon>
-          <ion-label>Apartamentos</ion-label>
-        </ion-item>
-        <ion-item button (click)="filtrarCategoria('Casas')" class="filter-item">
-          <ion-icon slot="start" name="home-outline"></ion-icon>
-          <ion-label>Casas</ion-label>
-        </ion-item>
-      </ion-list>
-    </aside>
+    <div class="filter-chips">
+      <div class="filter-chip" (click)="filtrarCategoria('Apartamentos')">
+        <ion-icon name="business-outline"></ion-icon>
+        Apartamentos
+      </div>
+      <div class="filter-chip" (click)="filtrarCategoria('Casas')">
+        <ion-icon name="home-outline"></ion-icon>
+        Casas
+      </div>
+    </div>
 
-    <main class="content-area" style="flex: 1; padding: 20px 40px;">
-      <div style="display: flex; justify-content: center; padding-bottom: 40px;">
-        <div class="search-bar-pill">
-          <div class="search-segment">
-            <strong>Onde</strong>
-            <input placeholder="Buscar destinos" (input)="buscar($event)">
+    <main class="content-area">
+      <div class="search-wrapper">
+        <div class="search-pill">
+          <div class="pill-seg">
+            <span class="pill-label">Onde</span>
+            <input class="pill-input" placeholder="Buscar destinos" (input)="buscar($event)">
           </div>
-          <div style="width: 1px; height: 32px; background: #dddddd; margin: 0 16px;"></div>
-          <div class="search-segment">
-            <strong>Quando</strong>
-            <span>Qualquer semana</span>
+          <div class="pill-seg">
+            <span class="pill-label">Quando</span>
+            <span class="pill-value">Qualquer semana</span>
           </div>
-          <div class="search-orb">
+          <button class="search-orb" aria-label="Buscar">
             <ion-icon name="search-outline"></ion-icon>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -37,14 +33,15 @@
         <ion-row>
           <ion-col size="12" size-md="6" size-lg="4" *ngFor="let destino of destinosFiltrados">
             <div class="property-card">
-              <div class="image-container" style="position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1/1;">
-                <img [src]="destino.imagem" style="width: 100%; height: 100%; object-fit: cover;">
+              <div class="image-container">
+                <img [src]="destino.imagem">
               </div>
-
               <div class="card-meta">
                 <div class="title-row">
                   <span class="title-md">{{ destino.pais }}</span>
-                  <span class="rating"><ion-icon name="star"></ion-icon> {{ destino.avaliacao }}</span>
+                  <span class="rating">
+                    <ion-icon name="star"></ion-icon> {{ destino.avaliacao }}
+                  </span>
                 </div>
                 <p>{{ destino.cidades }}</p>
                 <p>Época: {{ destino.melhorEpoca }}</p>
@@ -57,5 +54,6 @@
         </ion-row>
       </ion-grid>
     </main>
+
   </div>
 </ion-content>
